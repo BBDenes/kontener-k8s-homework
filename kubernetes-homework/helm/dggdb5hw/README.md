@@ -14,7 +14,7 @@ chmod +x deploy.sh
 ```
 
 ## Főbb konfigurálható paraméterek (`values.yaml`)
-- `python.image.repository` / `python.image.tag` (alapértelmezett: `1.0`)
+- `python.image.repository` / `python.image.tag` (jelenlegi: `2.0`)
 - `python.replicas`, `python.resources`, `python.service.port` (`8080`)
 - `hpa.minReplicas` (`2`), `hpa.maxReplicas` (`5`), `hpa.targetCPUUtilizationPercentage` (`50`)
 - `nginx.replicas`, `nginx.service.nodePort` (`32676`), `nginx.resources`, `nginx.htmlTitle`
