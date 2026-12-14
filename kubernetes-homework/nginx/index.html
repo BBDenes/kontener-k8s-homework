@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Kubernetes Homework – Two-Tier Web App</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #f8fafc; color: #0f172a; }
+    h1 { color: #1e3a8a; }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+    button, a.btn { background: #2563eb; color: #fff; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 14px; }
+    button:hover, a.btn:hover { background: #1d4ed8; }
+    pre { background: #1e293b; color: #e2e8f0; padding: 14px; border-radius: 6px; min-height: 80px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Kubernetes Two-Tier Web Application (v1)</h1>
+  <p>Nginx frontend &rarr; Kubernetes Service DNS &rarr; Python Flask backend</p>
+
+  <div class="btn-group">
+    <button onclick="callApi('/api/message')">Üzenet lekérése (/api/message)</button>
+    <button onclick="callApi('/api/info')">Backend infó (/api/info)</button>
+    <button onclick="callApi('/api/compute?seconds=3')">CPU számítás 3s (/api/compute)</button>
+    <a class="btn" href="/api/info" target="_blank">Közvetlen link (/api/info)</a>
+  </div>
+
+  <h3>Backend válasza:</h3>
+  <pre id="output">Kattints valamelyik gombra a teszteléshez...</pre>
+
+  <script>
+    async function callApi(path) {
+      const out = document.getElementById('output');
+      out.textContent = 'Kérés folyamatban: ' + path + ' ...';
+      try {
+        const res = await fetch(path);
+        const text = await res.text();
+        try {
+          out.textContent = JSON.stringify(JSON.parse(text), null, 2);
+        } catch {
+          out.textContent = text;
+        }
+      } catch (err) {
+        out.textContent = 'Hiba: ' + err;
+      }
+    }
+  </script>
+</body>
+</html>
